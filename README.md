@@ -1,4 +1,22 @@
-# CSV Analysis Agent Starter
+# CSV Analysis Agent
+
+An AI-powered CSV analysis assistant built with Python and LangChain.
+
+## Current Features
+
+- Dataset loading and caching
+- Dataset profiling
+- Basic dataset analysis
+- Tool-based architecture
+- Agent foundation
+
+## Planned Features
+
+- Relationship discovery
+- Primary/foreign key detection
+- Business-level dataset understanding
+- Classification/regression recommendations
+- Multi-dataset reasoning# CSV Analysis Agent Starter
 
 AI-powered CSV analysis using LangChain and OpenAI.
 
