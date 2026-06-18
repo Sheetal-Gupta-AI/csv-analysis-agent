@@ -2,11 +2,18 @@ import glob
 import os
 from pathlib import Path
 
+from src.observability.tool_tracing import (trace_tool)
+from src.observability.error_handler import (handle_tool_errors)
+
+from src.observability.logger import get_logger
+logger = get_logger(__name__)
+
 import pandas as pd
 
 DATAFRAME_CACHE = {}
 
-
+@trace_tool
+@handle_tool_errors
 def load_folder(folder_path: str) -> dict:
     """
     Load all CSV files from a folder into memory.
@@ -31,7 +38,7 @@ def load_folder(folder_path: str) -> dict:
     csv_files = glob.glob(
         os.path.join(folder_path, "*.csv")
     )
-    print(f"\nfolder path = {folder_path}\n")
+    logger.info(f"\nfolder path = {folder_path}\n")
     if not csv_files:
         raise ValueError(
             f"No CSV files found in {folder_path}"
@@ -41,12 +48,13 @@ def load_folder(folder_path: str) -> dict:
         DATAFRAME_CACHE[file_path] = pd.read_csv(
             file_path
         )
-        #print(f"\nfile path stored in cache is {file_path}\n")
+        #logger.info(f"\nfile path stored in cache is {file_path}\n")
 
     return {
         "datasets_loaded": len(csv_files),
         "files": csv_files
     }
+
 
 #helper function to get the file path
 def get_dataset_path(file_name: str) -> str:
@@ -64,7 +72,8 @@ def get_dataset_path(file_name: str) -> str:
     )
 
 
-
+@trace_tool
+@handle_tool_errors
 def list_datasets() -> list[str]:
     """
     List all loaded datasets.
@@ -81,48 +90,21 @@ def list_datasets() -> list[str]:
             "C:\\user_name\\Projects\\csv files\\tool_calls.csv"
         ]
     """
-    print("\n tool called list_datasets\n")
-    print(f"\nkeys : {list(DATAFRAME_CACHE.keys())}\n")
+    logger.info("\n tool called list_datasets\n")
+    logger.info(f"\nkeys : {list(DATAFRAME_CACHE.keys())}\n")
     return list(DATAFRAME_CACHE.keys())
 
 
+@trace_tool
+@handle_tool_errors
 def profile_dataset(file_name: str) -> dict:
     """
     Generate a structural profile of a dataset.
-
-    Purpose:
-        Quickly understand dataset shape,
-        schema, and data quality.
-
-    Args:
-        file_name (str):
-            Dataset filename or cache key.
-
-    Returns:
-        dict[str, object]
-
-    Example:
-        {
-            "row_count": 500,
-            "column_count": 4,
-            "column_names": [
-                "user_id",
-                "username",
-                "email",
-                "plan"
-            ],
-            "data_types": {
-                "user_id": "int64",
-                "email": "object"
-            },
-            "missing_values": {
-                "email": 3
-            },
-            "sample_rows": [...]
-        }
     """
 
-    df = get_dataset_path(DATAFRAME_CACHE[file_name])
+    file_name = get_dataset_path(file_name)
+
+    df = DATAFRAME_CACHE[file_name]
 
     return {
         "row_count": len(df),
@@ -136,6 +118,8 @@ def profile_dataset(file_name: str) -> dict:
     }
 
 
+@trace_tool
+@handle_tool_errors
 def describe_dataset(file_name: str) -> str:
     """
     Generate descriptive statistics for a dataset.
@@ -160,7 +144,7 @@ def describe_dataset(file_name: str) -> str:
             file_name
         )
     except ValueError as e:
-        print(
+        logger.info(
             f"ERROR: {e}"
         )
 
@@ -174,6 +158,8 @@ def describe_dataset(file_name: str) -> str:
     )
 
 
+@trace_tool
+@handle_tool_errors
 def analyze_dataset(file_name: str) -> dict:
     """
     Perform exploratory analysis of a dataset.
@@ -210,20 +196,20 @@ def analyze_dataset(file_name: str) -> dict:
             }
         }
     """
-    print(f"\n In tool analyze_dataset with file name {file_name}")
+    logger.info(f"\n In tool analyze_dataset with file name {file_name}")
     try:
         file_name = get_dataset_path(
             file_name
         )
     except ValueError as e:
-        print(
+        logger.info(
             f"ERROR: {e}"
         )
         return {
             "error": str(e)
         }
     df = DATAFRAME_CACHE[file_name]
-    print(f"Analyzing dataset: {file_name}")
+    logger.info(f"Analyzing dataset: {file_name}")
 
     analysis = {}
 
@@ -265,6 +251,8 @@ def analyze_dataset(file_name: str) -> dict:
     return analysis
 
 
+@trace_tool
+@handle_tool_errors
 def discover_relationships() -> list[dict]:
     """
     Discover relationships between datasets.
@@ -365,6 +353,9 @@ def discover_relationships() -> list[dict]:
 
     return relationships
 
+
+@trace_tool
+@handle_tool_errors
 def get_related_relationships( file_name: str) -> list[dict]:
     if not file_name:
         return []
@@ -381,14 +372,15 @@ def get_related_relationships( file_name: str) -> list[dict]:
         return related_relationship
 
     except Exception as e:
-        print(
+        logger.info(
             f"Error discovering "
             f"relationships: {e}"
         )
         return []
 
 
-
+@trace_tool
+@handle_tool_errors
 def generate_business_summary(file_name: str | None = None) :
     """
     Generate a business-oriented summary of a dataset.
@@ -418,7 +410,8 @@ def generate_business_summary(file_name: str | None = None) :
             discover_relationships()
     }
 
-
+@trace_tool
+@handle_tool_errors
 def join_datasets(
         left_dataset: str,
         right_dataset: str
@@ -492,6 +485,8 @@ def join_datasets(
     )
 
 
+@trace_tool
+@handle_tool_errors
 def aggregate_dataset(
         dataset_name: str,
         group_by_column: str,
@@ -572,8 +567,9 @@ def aggregate_dataset(
         most frequent values, or summary metrics.
     """
 
-    print("\n tool called aggregate_dataset\n")
-    print(
+    logger.info(
+        f"Tool Called: {func.__name__}")
+    logger.info(
         f"\nIn aggregate_dataset "
         f"dataset={dataset_name} "
         f"group_by={group_by_column} "
@@ -598,8 +594,8 @@ def aggregate_dataset(
                 .sort_values(
                     "count",
                     ascending=False ) )
-            print("\naggregate result =")
-            print(result)
+            logger.info("\naggregate result =")
+            logger.info(result)
             return str(
                 result.to_dict(
                     orient="records"))
@@ -662,8 +658,8 @@ def aggregate_dataset(
                 .round(2)
             )
 
-        print("\naggregate result =")
-        print(result)
+        logger.info("\naggregate result =")
+        logger.info(result)
 
         return str(
             result.to_dict(
@@ -673,7 +669,7 @@ def aggregate_dataset(
 
     except Exception as e:
 
-        print(
+        logger.info(
             "\naggregate error =",
             str(e)
         )

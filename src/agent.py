@@ -1,6 +1,8 @@
 from langchain.chat_models import init_chat_model
 from langchain.agents import create_agent
+from src.observability.logger import ( get_logger )
 
+logger = get_logger(__name__)
 
 from src.tools import (
     list_datasets,
@@ -37,6 +39,9 @@ Use conversation history for context.
 """
 )
 
+
+logger = get_logger(__name__)
+
 conversation_history = []
 
 
@@ -49,11 +54,19 @@ def run_agent(user_input: str) -> str:
         }
     )
 
+    logger.info(
+        f"User Input: "
+        f"{user_input}"
+    )
     result = agent.invoke(
         {
             "messages": conversation_history
         }
     )
+    logger.info(
+        "Invoking agent"
+    )
+
     #debug code
     for message in result["messages"]:
         if hasattr( message, "tool_calls") and message.tool_calls:
@@ -69,7 +82,9 @@ def run_agent(user_input: str) -> str:
     response = (
         result["messages"][-1].content
     )
-
+    logger.info(
+        "Agent response generated"
+    )
     conversation_history.append(
         {
             "role": "assistant",

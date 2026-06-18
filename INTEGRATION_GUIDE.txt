@@ -1,0 +1,18 @@
+1. Copy src/observability into your repo.
+
+2. Add decorators:
+
+@tool
+@trace_tool
+@handle_tool_errors
+def your_tool(...):
+
+3. Imports:
+
+from src.observability.tool_tracing import trace_tool
+from src.observability.error_handler import handle_tool_errors
+
+4. Remove temporary print debugging.
+
+5. Verify agent.log is created when running:
+   py -m src.main

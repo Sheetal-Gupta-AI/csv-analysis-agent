@@ -1,0 +1,245 @@
+2026-06-18 14:11:10,895 | INFO | httpx | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-18 14:11:11,870 | INFO | httpx | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-18 14:11:22,030 | INFO | httpx | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-18 14:11:24,157 | INFO | httpx | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-18 14:11:40,746 | INFO | httpx | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-18 14:11:40,753 | INFO | src.tools | aggregate_dataset called
+2026-06-18 14:11:41,753 | INFO | httpx | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-18 14:12:04,135 | INFO | httpx | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-18 14:12:04,144 | INFO | src.tools | aggregate_dataset called
+2026-06-18 14:12:05,629 | INFO | httpx | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-18 14:44:20,102 | INFO | csv_agent | 
+folder path = C:\Sheetal\Projects\csv files
+
+2026-06-18 15:16:05,787 | INFO | csv_agent | Tool Called: load_folder
+2026-06-18 15:16:05,787 | INFO | csv_agent | Args: {}
+2026-06-18 15:16:05,787 | INFO | csv_agent | 
+folder path = C:\Sheetal\Projects\csv files
+
+2026-06-18 15:16:05,796 | INFO | csv_agent | Tool Completed: load_folder
+2026-06-18 15:16:05,796 | INFO | csv_agent | CSV Analytics Agent Started
+2026-06-18 15:16:33,563 | INFO | csv_agent | User Input: What datasets do I have?
+2026-06-18 15:16:35,666 | INFO | csv_agent | Tool Called: list_datasets
+2026-06-18 15:16:35,667 | INFO | csv_agent | Args: {}
+2026-06-18 15:16:35,667 | INFO | csv_agent | 
+ tool called list_datasets
+
+2026-06-18 15:16:35,667 | INFO | csv_agent | 
+keys : ['C:\\Sheetal\\Projects\\csv files\\agent_runs.csv', 'C:\\Sheetal\\Projects\\csv files\\conversations.csv', 'C:\\Sheetal\\Projects\\csv files\\feedback.csv', 'C:\\Sheetal\\Projects\\csv files\\memory_entries.csv', 'C:\\Sheetal\\Projects\\csv files\\tool_calls.csv', 'C:\\Sheetal\\Projects\\csv files\\users.csv']
+
+2026-06-18 15:16:35,667 | INFO | csv_agent | Tool Completed: list_datasets
+2026-06-18 15:16:36,962 | INFO | csv_agent | Invoking agent
+2026-06-18 15:16:36,963 | INFO | csv_agent | Agent response generated
+2026-06-18 15:16:47,781 | INFO | csv_agent | User Input: Analyze users.csv
+2026-06-18 15:16:49,155 | INFO | csv_agent | Tool Called: analyze_dataset
+2026-06-18 15:16:49,155 | INFO | csv_agent | Args: {'file_name': 'users.csv'}
+2026-06-18 15:16:49,156 | INFO | csv_agent | 
+ In tool analyze_dataset with file name users.csv
+2026-06-18 15:16:49,156 | INFO | csv_agent | Tool Called: get_dataset_path
+2026-06-18 15:16:49,156 | INFO | csv_agent | Args: {}
+2026-06-18 15:16:49,156 | INFO | csv_agent | Tool Completed: get_dataset_path
+2026-06-18 15:16:49,156 | INFO | csv_agent | Analyzing dataset: C:\Sheetal\Projects\csv files\users.csv
+2026-06-18 15:16:49,161 | INFO | csv_agent | Tool Completed: analyze_dataset
+2026-06-18 15:16:51,197 | INFO | csv_agent | Invoking agent
+2026-06-18 15:16:51,200 | INFO | csv_agent | Agent response generated
+2026-06-18 15:17:05,298 | INFO | csv_agent | User Input: How are the datasets related?
+2026-06-18 15:17:06,338 | INFO | csv_agent | Tool Called: discover_relationships
+2026-06-18 15:17:06,339 | INFO | csv_agent | Args: {}
+2026-06-18 15:17:06,344 | INFO | csv_agent | Tool Completed: discover_relationships
+2026-06-18 15:17:08,252 | INFO | csv_agent | Invoking agent
+2026-06-18 15:17:08,253 | INFO | csv_agent | Agent response generated
+2026-06-18 15:17:45,891 | INFO | csv_agent | User Input: How many feedback records are there by comment type?
+2026-06-18 15:17:47,227 | INFO | csv_agent | Tool Called: aggregate_dataset
+2026-06-18 15:17:47,228 | INFO | csv_agent | Args: {'dataset_name': 'feedback.csv', 'group_by_column': 'comment_tag', 'metric_column': None, 'aggregation': 'count'}
+2026-06-18 15:17:47,228 | INFO | csv_agent | aggregate_dataset called
+2026-06-18 15:17:47,228 | INFO | csv_agent | 
+ tool called aggregate_dataset
+
+2026-06-18 15:17:47,228 | INFO | csv_agent | 
+In aggregate_dataset dataset=feedback.csv group_by=comment_tag metric=None agg=count
+2026-06-18 15:17:47,228 | INFO | csv_agent | Tool Called: get_dataset_path
+2026-06-18 15:17:47,228 | INFO | csv_agent | Args: {}
+2026-06-18 15:17:47,228 | INFO | csv_agent | Tool Completed: get_dataset_path
+2026-06-18 15:17:47,230 | INFO | csv_agent | 
+aggregate result =
+2026-06-18 15:17:47,230 | INFO | csv_agent |   comment_tag  count
+0       great    132
+3        slow    128
+1     helpful    121
+2   incorrect    119
+2026-06-18 15:17:47,234 | INFO | csv_agent | Tool Completed: aggregate_dataset
+2026-06-18 15:17:48,334 | INFO | csv_agent | Invoking agent
+2026-06-18 15:17:48,335 | INFO | csv_agent | Agent response generated
+2026-06-18 15:17:56,494 | INFO | csv_agent | User Input: What is the average duration by tool?
+2026-06-18 15:17:57,501 | INFO | csv_agent | Tool Called: aggregate_dataset
+2026-06-18 15:17:57,501 | INFO | csv_agent | Args: {'dataset_name': 'tool_calls.csv', 'group_by_column': 'tool_name', 'metric_column': 'duration_ms', 'aggregation': 'mean'}
+2026-06-18 15:17:57,501 | INFO | csv_agent | aggregate_dataset called
+2026-06-18 15:17:57,502 | INFO | csv_agent | 
+ tool called aggregate_dataset
+
+2026-06-18 15:17:57,502 | INFO | csv_agent | 
+In aggregate_dataset dataset=tool_calls.csv group_by=tool_name metric=duration_ms agg=mean
+2026-06-18 15:17:57,502 | INFO | csv_agent | Tool Called: get_dataset_path
+2026-06-18 15:17:57,502 | INFO | csv_agent | Args: {}
+2026-06-18 15:17:57,502 | INFO | csv_agent | Tool Completed: get_dataset_path
+2026-06-18 15:17:57,503 | INFO | csv_agent | 
+aggregate result =
+2026-06-18 15:17:57,503 | INFO | csv_agent |        tool_name  duration_ms
+0     calculator      1040.29
+1      code_exec      1021.40
+2  memory_lookup      1012.15
+3     web_search      1005.19
+2026-06-18 15:17:57,505 | INFO | csv_agent | Tool Completed: aggregate_dataset
+2026-06-18 15:17:58,784 | INFO | csv_agent | Invoking agent
+2026-06-18 15:17:58,784 | INFO | csv_agent | Agent response generated
+2026-06-18 15:18:04,354 | INFO | csv_agent | User Input: Which tool is slowest?
+2026-06-18 15:18:05,475 | INFO | csv_agent | Invoking agent
+2026-06-18 15:18:05,475 | INFO | csv_agent | Agent response generated
+2026-06-18 15:18:11,699 | INFO | csv_agent | User Input: Which tool is used most frequently?
+2026-06-18 15:18:12,606 | INFO | csv_agent | Tool Called: aggregate_dataset
+2026-06-18 15:18:12,606 | INFO | csv_agent | Args: {'dataset_name': 'tool_calls.csv', 'group_by_column': 'tool_name', 'metric_column': None, 'aggregation': 'count'}
+2026-06-18 15:18:12,607 | INFO | csv_agent | aggregate_dataset called
+2026-06-18 15:18:12,607 | INFO | csv_agent | 
+ tool called aggregate_dataset
+
+2026-06-18 15:18:12,607 | INFO | csv_agent | 
+In aggregate_dataset dataset=tool_calls.csv group_by=tool_name metric=None agg=count
+2026-06-18 15:18:12,607 | INFO | csv_agent | Tool Called: get_dataset_path
+2026-06-18 15:18:12,607 | INFO | csv_agent | Args: {}
+2026-06-18 15:18:12,607 | INFO | csv_agent | Tool Completed: get_dataset_path
+2026-06-18 15:18:12,610 | INFO | csv_agent | 
+aggregate result =
+2026-06-18 15:18:12,610 | INFO | csv_agent |        tool_name  count
+1      code_exec    817
+3     web_search    751
+0     calculator    720
+2  memory_lookup    712
+2026-06-18 15:18:12,615 | INFO | csv_agent | Tool Completed: aggregate_dataset
+2026-06-18 15:18:13,424 | INFO | csv_agent | Invoking agent
+2026-06-18 15:18:13,425 | INFO | csv_agent | Agent response generated
+2026-06-18 15:19:37,007 | INFO | csv_agent | User Input: How many conversations does each user have?
+2026-06-18 15:19:38,219 | INFO | csv_agent | Tool Called: aggregate_dataset
+2026-06-18 15:19:38,220 | INFO | csv_agent | Args: {'dataset_name': 'conversations.csv', 'group_by_column': 'user_id', 'metric_column': None, 'aggregation': 'count'}
+2026-06-18 15:19:38,220 | INFO | csv_agent | aggregate_dataset called
+2026-06-18 15:19:38,220 | INFO | csv_agent | 
+ tool called aggregate_dataset
+
+2026-06-18 15:19:38,220 | INFO | csv_agent | 
+In aggregate_dataset dataset=conversations.csv group_by=user_id metric=None agg=count
+2026-06-18 15:19:38,220 | INFO | csv_agent | Tool Called: get_dataset_path
+2026-06-18 15:19:38,220 | INFO | csv_agent | Args: {}
+2026-06-18 15:19:38,220 | INFO | csv_agent | Tool Completed: get_dataset_path
+2026-06-18 15:19:38,221 | INFO | csv_agent | 
+aggregate result =
+2026-06-18 15:19:38,221 | INFO | csv_agent |     user_id  count
+29       30      9
+30       31      7
+42       44      7
+1         2      7
+14       15      6
+33       34      6
+3         4      6
+4         5      6
+7         8      6
+28       29      5
+20       21      5
+32       33      5
+31       32      5
+12       13      5
+2         3      5
+8         9      5
+39       40      5
+45       47      5
+41       43      5
+44       46      4
+40       41      4
+22       23      4
+25       26      4
+23       24      4
+9        10      4
+11       12      4
+34       35      4
+38       39      4
+17       18      4
+5         6      3
+10       11      3
+16       17      3
+43       45      3
+48       50      3
+46       48      3
+37       38      3
+26       27      3
+19       20      3
+18       19      3
+24       25      3
+0         1      2
+15       16      2
+13       14      2
+6         7      2
+27       28      2
+35       36      2
+36       37      2
+47       49      2
+21       22      1
+2026-06-18 15:19:38,223 | INFO | csv_agent | Tool Completed: aggregate_dataset
+2026-06-18 15:19:42,307 | INFO | csv_agent | Invoking agent
+2026-06-18 15:19:42,310 | INFO | csv_agent | Agent response generated
+2026-06-18 15:19:46,366 | INFO | csv_agent | User Input: What is the average rating by comment type?
+2026-06-18 15:19:47,217 | INFO | csv_agent | Tool Called: aggregate_dataset
+2026-06-18 15:19:47,217 | INFO | csv_agent | Args: {'dataset_name': 'feedback.csv', 'group_by_column': 'comment_tag', 'metric_column': 'rating', 'aggregation': 'mean'}
+2026-06-18 15:19:47,217 | INFO | csv_agent | aggregate_dataset called
+2026-06-18 15:19:47,217 | INFO | csv_agent | 
+ tool called aggregate_dataset
+
+2026-06-18 15:19:47,217 | INFO | csv_agent | 
+In aggregate_dataset dataset=feedback.csv group_by=comment_tag metric=rating agg=mean
+2026-06-18 15:19:47,218 | INFO | csv_agent | Tool Called: get_dataset_path
+2026-06-18 15:19:47,218 | INFO | csv_agent | Args: {}
+2026-06-18 15:19:47,218 | INFO | csv_agent | Tool Completed: get_dataset_path
+2026-06-18 15:19:47,219 | INFO | csv_agent | 
+aggregate result =
+2026-06-18 15:19:47,219 | INFO | csv_agent |   comment_tag  rating
+0       great    3.09
+3        slow    3.08
+2   incorrect    3.05
+1     helpful    3.00
+2026-06-18 15:19:47,221 | INFO | csv_agent | Tool Completed: aggregate_dataset
+2026-06-18 15:19:48,241 | INFO | csv_agent | Invoking agent
+2026-06-18 15:19:48,241 | INFO | csv_agent | Agent response generated
+2026-06-18 15:19:51,564 | INFO | csv_agent | User Input: Analyze abc.csv
+2026-06-18 15:19:52,766 | INFO | csv_agent | Tool Called: list_datasets
+2026-06-18 15:19:52,766 | INFO | csv_agent | Args: {}
+2026-06-18 15:19:52,766 | INFO | csv_agent | 
+ tool called list_datasets
+
+2026-06-18 15:19:52,766 | INFO | csv_agent | 
+keys : ['C:\\Sheetal\\Projects\\csv files\\agent_runs.csv', 'C:\\Sheetal\\Projects\\csv files\\conversations.csv', 'C:\\Sheetal\\Projects\\csv files\\feedback.csv', 'C:\\Sheetal\\Projects\\csv files\\memory_entries.csv', 'C:\\Sheetal\\Projects\\csv files\\tool_calls.csv', 'C:\\Sheetal\\Projects\\csv files\\users.csv']
+
+2026-06-18 15:19:52,766 | INFO | csv_agent | Tool Completed: list_datasets
+2026-06-18 15:19:53,980 | INFO | csv_agent | Invoking agent
+2026-06-18 15:19:53,981 | INFO | csv_agent | Agent response generated
+2026-06-18 15:19:56,627 | INFO | csv_agent | User Input: Show average xyz by tool
+2026-06-18 15:19:58,280 | INFO | csv_agent | Invoking agent
+2026-06-18 15:19:58,280 | INFO | csv_agent | Agent response generated
+2026-06-18 15:20:02,544 | INFO | csv_agent | User Input: Show average duration by fake_column
+2026-06-18 15:20:03,911 | INFO | csv_agent | Invoking agent
+2026-06-18 15:20:03,911 | INFO | csv_agent | Agent response generated
+2026-06-18 15:20:08,729 | INFO | csv_agent | User Input: Show users with conversations
+2026-06-18 15:20:13,545 | INFO | csv_agent | Invoking agent
+2026-06-18 15:20:13,545 | INFO | csv_agent | Agent response generated
+2026-06-18 15:20:14,807 | INFO | csv_agent | User Input: Tell me about users.csv
+2026-06-18 15:20:15,763 | INFO | csv_agent | Tool Called: generate_business_summary
+2026-06-18 15:20:15,763 | INFO | csv_agent | Args: {'file_name': 'users.csv'}
+2026-06-18 15:20:15,763 | INFO | csv_agent | Tool Called: get_dataset_path
+2026-06-18 15:20:15,763 | INFO | csv_agent | Args: {}
+2026-06-18 15:20:15,763 | INFO | csv_agent | Tool Completed: get_dataset_path
+2026-06-18 15:20:15,764 | INFO | csv_agent | Tool Called: get_related_relationships
+2026-06-18 15:20:15,764 | INFO | csv_agent | Args: {}
+2026-06-18 15:20:15,764 | INFO | csv_agent | Tool Called: discover_relationships
+2026-06-18 15:20:15,764 | INFO | csv_agent | Args: {}
+2026-06-18 15:20:15,767 | INFO | csv_agent | Tool Completed: discover_relationships
+2026-06-18 15:20:15,767 | INFO | csv_agent | Tool Completed: get_related_relationships
+2026-06-18 15:20:15,768 | INFO | csv_agent | Tool Completed: generate_business_summary
+2026-06-18 15:20:18,352 | INFO | csv_agent | Invoking agent
+2026-06-18 15:20:18,352 | INFO | csv_agent | Agent response generated
+2026-06-18 15:20:24,692 | INFO | csv_agent | CSV Analytics Agent Stopped
