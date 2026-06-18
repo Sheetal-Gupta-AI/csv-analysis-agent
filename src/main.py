@@ -1,21 +1,32 @@
-from src.services.dataset_cache import dataset_cache
-from src.tools.profile_tools import profile_dataset
-
-def main():
-    print('CSV Analysis Agent')
+from src.tools import ( load_folder, generate_business_summary)
+from src.agent import run_agent
 
 
-    file_name = r"C:\Sheetal\Projects\csv files\users.csv"
+load_folder(
+    r"C:\Sheetal\Projects\csv files"
+)
 
-    dataset_cache.load(file_name)
+print("CSV Analytics Agent")
 
-    result = profile_dataset.invoke(
-        {
-            "file_name": file_name
-        }
+"""
+while True:
+
+    user_input = input("\nYou: ")
+
+    if user_input.lower() in [
+        "exit",
+        "quit"
+    ]:
+        break
+
+    print("\nAssistant:")
+    print(
+        run_agent(user_input)
     )
+    """
 
-    print(result)
 
-if __name__ == '__main__':
-    main()
+relationships = generate_business_summary(r"C:\Sheetal\Projects\csv files\users.csv")
+print(relationships)
+relationships = generate_business_summary()
+print(relationships)
