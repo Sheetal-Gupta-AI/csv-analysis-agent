@@ -122,7 +122,7 @@ def profile_dataset(file_name: str) -> dict:
         }
     """
 
-    df = DATAFRAME_CACHE[file_name]
+    df = get_dataset_path(DATAFRAME_CACHE[file_name])
 
     return {
         "row_count": len(df),
@@ -492,7 +492,196 @@ def join_datasets(
     )
 
 
+def aggregate_dataset(
+        dataset_name: str,
+        group_by_column: str,
+        metric_column: str | None = None,
+        aggregation: str = "count"
+):
 
+    """
+    Aggregate data within a dataset.
+
+    Purpose:
+        Use this tool when the user wants summarized,
+        grouped, or statistical information rather
+        than individual records.
+
+    Typical Questions:
+        - How many conversations does each user have?
+        - Which tool is used most often?
+        - What is the average tool duration by tool?
+        - How many feedback records exist per rating?
+        - Which category occurs most frequently?
+        - What is the maximum duration per tool?
+        - What is the average rating by comment type?
+
+    Args:
+        dataset_name:
+            Dataset name or full path.
+
+        group_by_column:
+            Column used to group records.
+
+        metric_column:
+            Numeric column used for aggregations
+            such as sum, mean, min, or max.
+
+        aggregation:
+            Supported values:
+                count
+                sum
+                mean
+                min
+                max
+
+    Returns:
+        List[dict]
+
+    Example 1:
+        aggregate_dataset(
+            "conversations.csv",
+            "user_id"
+        )
+
+        Returns conversation count per user.
+
+    Example 2:
+        aggregate_dataset(
+            "tool_calls.csv",
+            "tool_name",
+            "duration_ms",
+            "mean"
+        )
+
+        Returns average duration by tool.
+
+    Example 3:
+        aggregate_dataset(
+            "feedback.csv",
+            "comment_tag"
+        )
+
+        Returns count of feedback entries
+        by comment type.
+
+    Use this tool whenever the user asks:
+        count, total, average, mean, maximum,
+        minimum, distribution, breakdown,
+        grouped statistics, top categories,
+        most frequent values, or summary metrics.
+    """
+
+    print("\n tool called aggregate_dataset\n")
+    print(
+        f"\nIn aggregate_dataset "
+        f"dataset={dataset_name} "
+        f"group_by={group_by_column} "
+        f"metric={metric_column} "
+        f"agg={aggregation}"
+    )
+
+    try:
+        dataset_name = get_dataset_path(dataset_name)
+        df = DATAFRAME_CACHE[dataset_name]
+        if group_by_column not in df.columns:
+            return (
+                f"Error: column "
+                f"'{group_by_column}' "
+                f"not found."
+            )
+        if aggregation == "count":
+            result = (df.groupby(group_by_column)
+                .size()
+                .reset_index(
+                    name="count" )
+                .sort_values(
+                    "count",
+                    ascending=False ) )
+            print("\naggregate result =")
+            print(result)
+            return str(
+                result.to_dict(
+                    orient="records"))
+
+        if not metric_column:
+            return (
+                "Error: metric_column "
+                "is required for "
+                "sum, mean, min, "
+                "and max."
+            )
+
+        if metric_column not in df.columns:
+            return (
+                f"Error: column "
+                f"'{metric_column}' "
+                f"not found."
+            )
+
+        grouped = (df.groupby(group_by_column)[metric_column] )
+
+        if aggregation == "sum":
+            result = (
+                grouped.sum()
+                .reset_index())
+
+        elif aggregation == "mean":
+            result = (
+                grouped.mean()
+                .reset_index()
+            )
+
+        elif aggregation == "min":
+            result = (
+                grouped.min()
+                .reset_index()
+            )
+
+        elif aggregation == "max":
+            result = (
+                grouped.max()
+                .reset_index()
+            )
+
+        else:
+            return (
+                f"Error: unsupported "
+                f"aggregation "
+                f"'{aggregation}'."
+            )
+
+        result = result.sort_values(
+            metric_column,
+            ascending=False
+        )
+
+        if aggregation == "mean":
+            result[metric_column] = (
+                result[metric_column]
+                .round(2)
+            )
+
+        print("\naggregate result =")
+        print(result)
+
+        return str(
+            result.to_dict(
+                orient="records"
+            )
+        )
+
+    except Exception as e:
+
+        print(
+            "\naggregate error =",
+            str(e)
+        )
+
+        return (
+            f"Error executing "
+            f"aggregation: {e}"
+        )
 
 
 

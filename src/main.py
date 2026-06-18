@@ -1,4 +1,4 @@
-from src.tools import ( load_folder, generate_business_summary, join_datasets)
+from src.tools import ( load_folder, generate_business_summary, join_datasets, aggregate_dataset)
 from src.agent import run_agent
 
 
@@ -24,17 +24,3 @@ while True:
         run_agent(user_input)
     )
 
-"""
-
-print(relationships)
-relationships = generate_business_summary()
-print(relationships)
-
-df = join_datasets(
-    "users.csv",
-    "conversations.csv"
-)
-
-print(df.head())
-
-"""
