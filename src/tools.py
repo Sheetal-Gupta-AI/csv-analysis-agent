@@ -419,6 +419,81 @@ def generate_business_summary(file_name: str | None = None) :
     }
 
 
+def join_datasets(
+        left_dataset: str,
+        right_dataset: str
+) -> pd.DataFrame:
+
+    left_dataset = get_dataset_path(
+        left_dataset
+    )
+
+    right_dataset = get_dataset_path(
+        right_dataset
+    )
+
+    left_df = DATAFRAME_CACHE[
+        left_dataset
+    ]
+
+    right_df = DATAFRAME_CACHE[
+        right_dataset
+    ]
+
+    relationships = (
+        discover_relationships()
+    )
+
+    left_name = (
+        Path(left_dataset).name
+    )
+
+    right_name = (
+        Path(right_dataset).name
+    )
+
+    for relationship in relationships:
+
+        parent = Path(
+            relationship[
+                "parent_dataset"
+            ]
+        ).name
+
+        child = Path(
+            relationship[
+                "child_dataset"
+            ]
+        ).name
+
+        if (
+                (parent == left_name
+                 and child == right_name)
+                or
+                (parent == right_name
+                 and child == left_name)
+        ):
+
+            join_column = (
+                relationship[
+                    "join_column"
+                ]
+            )
+
+            return pd.merge(
+                left_df,
+                right_df,
+                on=join_column
+            )
+
+    raise ValueError(
+        f"No relationship found between "
+        f"{left_name} and {right_name}"
+    )
+
+
+
+
 
 
 
